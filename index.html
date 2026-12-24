@@ -1595,7 +1595,8 @@ function setPlaying(p) {
   $("playIcon").innerHTML = p ? ICON_PAUSE : ICON_PLAY;
 }
 playBtn.addEventListener("click", () => setPlaying(!playing));
-$("restart").addEventListener("click", () => { t = 0; setPlaying(true); render(t); updateInterface(); });
+function restartFilm() { t = 0; setPlaying(true); render(t); updateInterface(); }
+$("restart").addEventListener("click", restartFilm);
 speedBtn.addEventListener("click", () => { speed = speed === 1 ? .5 : speed === .5 ? .25 : 1; speedBtn.textContent = speed === 1 ? "1×" : speed === .5 ? "½×" : "¼×"; });
 soundBtn.addEventListener("click", async () => {
   soundOn = !soundOn;
@@ -1608,12 +1609,11 @@ soundBtn.addEventListener("click", async () => {
 scrub.addEventListener("input", () => { t = scrub.value / 1000; render(t); updateInterface(); });
 cv.addEventListener("click", () => setPlaying(!playing));
 addEventListener("keydown", e => {
-  if (e.target === scrub && (e.key === "ArrowLeft" || e.key === "ArrowRight")) return;
   if (e.key === " " && e.target.tagName !== "BUTTON") { e.preventDefault(); setPlaying(!playing); }
-  else if (e.key === "r" || e.key === "R") { t = 0; }
+  else if (e.key === "r" || e.key === "R") restartFilm();
   else if (e.key === "m" || e.key === "M") soundBtn.click();
-  else if (e.key === "ArrowRight" || e.key === ".") { setPlaying(false); t = Math.min(T - .001, t + 1 / FPS); }
-  else if (e.key === "ArrowLeft" || e.key === ",") { setPlaying(false); t = Math.max(0, t - 1 / FPS); }
+  else if (e.key === "ArrowRight" || e.key === ".") { e.preventDefault(); setPlaying(false); t = Math.min(T - .001, t + 1 / FPS); updateInterface(); }
+  else if (e.key === "ArrowLeft" || e.key === ",") { e.preventDefault(); setPlaying(false); t = Math.max(0, t - 1 / FPS); updateInterface(); }
 });
 
 setPlaying(playing);
