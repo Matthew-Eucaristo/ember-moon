@@ -1445,6 +1445,15 @@ function drawSplats(t) {
     if (r > .5) splat(s.x, s.y, r, s.seed, s.red ? rgba(C.verm, .95) : rgba(C.ink, .96));
   }
 }
+function drawFlashOverlay(t) {
+  for (const [ti, A, col] of FLASHES) {
+    if (t < ti) continue;
+    const a = A * Math.exp(-(t - ti) * 9) * (RM ? .4 : 1);
+    if (a < .01) continue;
+    ctx.fillStyle = rgba(col, a); ctx.fillRect(-W, -H, W * 3, H * 3);
+  }
+}
+
 /* ---------- frame ---------- */
 function render(t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -1575,6 +1584,10 @@ function updateInterface() {
   }
   document.body.classList.toggle("is-dark", darkAt(t) > .55 && t < 10.3);
   document.body.classList.toggle("is-paper", !(darkAt(t) > .55 && t < 10.3));
+  scrub.value = Math.round(t * 1000);
+  scrub.style.setProperty("--p", (t / T * 100) + "%");
+  const f = Math.floor(t * FPS);
+  tc.textContent = `00:${String(Math.floor(t)).padStart(2, "0")}:${String(f % FPS).padStart(2, "0")}`;
 }
 CHAPTERS.slice(1).forEach(([ts, num, ja, en]) => { const s = document.createElement("span"); s.style.left = (ts / T * 100) + "%"; s.title = `${num} ${ja} · ${en}`; $("ticks").appendChild(s); });
 function setPlaying(p) {
@@ -1582,7 +1595,7 @@ function setPlaying(p) {
   $("playIcon").innerHTML = p ? ICON_PAUSE : ICON_PLAY;
 }
 playBtn.addEventListener("click", () => setPlaying(!playing));
-$("restart").addEventListener("click", () => { t = 0; setPlaying(true); });
+$("restart").addEventListener("click", () => { t = 0; setPlaying(true); render(t); updateInterface(); });
 speedBtn.addEventListener("click", () => { speed = speed === 1 ? .5 : speed === .5 ? .25 : 1; speedBtn.textContent = speed === 1 ? "1×" : speed === .5 ? "½×" : "¼×"; });
 soundBtn.addEventListener("click", async () => {
   soundOn = !soundOn;
@@ -1614,10 +1627,6 @@ function tick(now) {
   }
   render(t);
   updateInterface();
-  if (document.activeElement !== scrub) scrub.value = Math.round(t * 1000);
-  scrub.style.setProperty("--p", (t / T * 100) + "%");
-  const f = Math.floor(t * FPS);
-  tc.textContent = `00:${String(Math.floor(t)).padStart(2, "0")}:${String(f % FPS).padStart(2, "0")}`;
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
