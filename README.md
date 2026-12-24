@@ -1,10 +1,8 @@
 # 焔月 Ember Moon — Iai Study
 
-A 14.6-second katana motion piece drawn live in the browser with Canvas 2D. One HTML file, no build step, no libraries.
+A 14.63-second interactive katana film drawn live in the browser with Canvas 2D. A moonlit viewing room frames seven movements, from stillness to the last breath. One HTML file, no build step, no libraries.
 
 **[▶ Watch it live](https://matthew-eucaristo.github.io/ember-moon/)**
-
-[![Ember Moon preview](preview.gif)](https://matthew-eucaristo.github.io/ember-moon/)
 
 ## Chapters
 
@@ -26,12 +24,14 @@ A 14.6-second katana motion piece drawn live in the browser with Canvas 2D. One 
 | `R` | Restart |
 | `M` | Sound on / off (synthesized with WebAudio, off by default) |
 | `←` `→` | Step one frame |
+| `F` | Toggle fullscreen |
+| Chapter navigation | Jump to a movement and pause |
 
-The transport bar has a scrubber with chapter ticks and ½× / ¼× speed.
+The transport has a scrubber with chapter ticks and ½× / ¼× speed. Click the film to play or pause. The chapter rail becomes a horizontally scrollable strip on small screens.
 
 ## How it works
 
-- Every element is a pure function of time `t`, so scrubbing and frame-stepping are exact.
+- The hand-drawn choreography and the new moon, paper landscape, stars, and eclipse are deterministic functions of time `t`, so scrubbing and frame-stepping are exact.
 - A seeded PRNG and value noise drive the jitter, so every play looks the same.
 - Glow is layered strokes with additive blending. The rift edge "boils" at 12 fps by quantizing its noise.
 - The ink wipe is a halftone dot field used as a clip mask.

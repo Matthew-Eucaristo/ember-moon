@@ -3,111 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ember Moon Iai</title>
+<title>Ember Moon — A Film in Seven Movements</title>
+<meta name="theme-color" content="#0a0508">
+<meta name="description" content="Ember Moon: an interactive seven-movement katana film, drawn live in your browser. A blade. A breath. A world between.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0508'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23ed6537' stroke-width='3'/%3E%3Cpath d='M10 54 51 9' stroke='%23f4eadb' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&text=%E7%84%94%E6%9C%88%E5%B1%85%E5%90%88%E3%83%BB%E8%A3%82%E6%AE%8B%E5%BF%83%E9%9B%B6%E9%9D%99%E5%A3%B1%E6%8A%9C%E5%88%80%E5%BC%90%E4%B8%80%E9%96%83%E5%8F%82%E7%9C%BC%E8%82%86%E6%B8%A6%E4%BC%8D%E7%B4%8D%E9%99%B8&display=swap" rel="stylesheet">
 <style>
 :root {
-  --night: #09060a;
-  --paper: #ece8df;
-  --vermilion: #de381a;
-  --ember: #ff8a2a;
-  --chrome: rgba(14, 10, 12, 0.74);
-  --line: rgba(255, 236, 214, 0.12);
-  --text: #f3ede4;
-  --muted: rgba(243, 237, 228, 0.58);
   --font-display: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
   --font-mono: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  color-scheme: dark;
-  /* layout: one full-bleed 16:9 canvas stage, a floating transport bar pinned to the bottom edge */
+  --ivory: #211c1a;
+  --quiet: rgba(33,28,26,.54);
+  --rule: rgba(33,28,26,.2);
+  --accent: #bf4028;
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
-body {
-  background: var(--night);
-  color: var(--text);
-  font-family: var(--font-mono);
-  overflow: hidden;
-  -webkit-font-smoothing: antialiased;
+body { background: #e8e2d6; color: var(--ivory); font-family: var(--font-mono); overflow: hidden; -webkit-font-smoothing: antialiased; }
+canvas { display: block; width: 100%; height: 100%; touch-action: manipulation; }
+body.night-scene { --ivory: #f7ede0; --quiet: rgba(247,237,224,.54); --rule: rgba(247,237,224,.26); --accent: #ff7948; }
+body.night-scene { background: #0a0508; }
+canvas { position: fixed; inset: 0; cursor: default; }
+.film-grain { position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: .28; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.17'/%3E%3C/svg%3E"); mix-blend-mode: multiply; }
+.frame { position: fixed; inset: 16px; z-index: 2; border: 1px solid var(--rule); pointer-events: none; transition: border-color .6s; }
+.frame::before, .frame::after { content: ''; position: absolute; width: 8px; height: 8px; border: 1px solid var(--accent); transition: border-color .6s; }
+.frame::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+.frame::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+.masthead, .chapters, .story, .transport, .edition { position: fixed; z-index: 3; color: var(--ivory); transition: color .6s; }
+.masthead { left: 48px; right: 48px; top: 38px; display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+.brand { display: flex; align-items: center; gap: 15px; }
+.brand-mark { font: 800 52px/.9 var(--font-display); letter-spacing: -.12em; white-space: nowrap; }
+.brand-mark span { color: var(--accent); transition: color .6s; }
+.brand-lines { display: flex; flex-direction: column; gap: 4px; padding-left: 15px; border-left: 1px solid var(--rule); }
+.brand-lines strong { font: 500 11px/1.2 var(--font-mono); letter-spacing: .2em; }
+.brand-lines small, .masthead-center, .edition, .rail-label, .rail-foot, .story-index, .story-line, .timecode, .transport-meta, .keyboard-hint { font: 400 10px/1.5 var(--font-mono); letter-spacing: .13em; text-transform: uppercase; }
+.brand-lines small { color: var(--quiet); font-size: 9px; }
+.masthead-center { position: absolute; left: 50%; transform: translateX(-50%); top: 8px; white-space: nowrap; color: var(--quiet); letter-spacing: .19em; }
+.masthead-actions { display: flex; align-items: center; gap: 10px; }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 36px; height: 36px; padding: 0 9px; border: 1px solid var(--rule); color: var(--ivory); background: transparent; font: 500 10px var(--font-mono); letter-spacing: .1em; cursor: pointer; transition: border-color .2s, background .2s, color .6s; }
+.icon-btn:hover, .chapter-btn:hover { border-color: var(--accent); background: rgba(160,75,45,.08); }
+.icon-btn:focus-visible, .chapter-btn:focus-visible, #scrub:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.icon-btn svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
+.edition { top: 126px; right: 48px; text-align: right; color: var(--quiet); }
+.edition b { color: var(--accent); font-weight: 400; }
+.chapters { top: 50%; left: 48px; transform: translateY(-47%); width: 185px; }
+.rail-label { color: var(--quiet); margin-bottom: 19px; font-size: 9px; letter-spacing: .17em; }
+.chapter-list { display: flex; flex-direction: column; border-left: 1px solid var(--rule); }
+.chapter-btn { position: relative; width: 100%; display: flex; align-items: baseline; gap: 13px; padding: 10px 0 10px 18px; border: 0; background: transparent; text-align: left; color: var(--quiet); cursor: pointer; font: 400 11px var(--font-mono); letter-spacing: .08em; transition: color .2s, background .2s; }
+.chapter-btn::before { content: ''; position: absolute; left: -2px; top: 8px; bottom: 8px; width: 3px; background: transparent; transition: background .2s; }
+.chapter-btn[aria-current="step"] { color: var(--ivory); }
+.chapter-btn[aria-current="step"]::before { background: var(--accent); }
+.chapter-btn .chapter-num { font-size: 9px; color: var(--accent); }
+.rail-foot { color: var(--quiet); margin-top: 18px; font-size: 9px; letter-spacing: .05em; }
+.story { right: clamp(42px, 6vw, 110px); bottom: 156px; width: min(390px, 38vw); text-align: right; pointer-events: none; }
+.story-index { display: block; color: var(--accent); margin-bottom: 10px; letter-spacing: .23em; }
+.story-title { margin: 0; font: 500 clamp(46px, 6.4vw, 104px)/.83 'Cormorant Garamond', Georgia, serif; letter-spacing: -.055em; font-style: italic; text-wrap: balance; }
+.story-rule { display: block; width: 64px; height: 1px; background: var(--accent); margin: 19px 0 14px auto; }
+.story-line { display: block; margin: 0; color: var(--quiet); max-width: 290px; margin-left: auto; font-size: 9px; line-height: 1.8; letter-spacing: .13em; }
+.transport { bottom: 39px; left: 48px; right: 48px; display: flex; align-items: center; gap: 17px; padding-top: 13px; border-top: 1px solid var(--rule); }
+.transport .icon-btn { border: 0; padding: 0; min-width: 28px; height: 30px; }
+.transport .icon-btn:hover { color: var(--accent); background: transparent; }
+.transport .play-btn { color: var(--accent); }
+.timeline { flex: 1; min-width: 0; position: relative; display: flex; align-items: center; height: 32px; }
+.timeline .ticks { position: absolute; inset: 0; pointer-events: none; }
+.timeline .ticks span { position: absolute; top: 12px; width: 1px; height: 10px; background: var(--ivory); opacity: .35; }
+#scrub { appearance: none; -webkit-appearance: none; width: 100%; height: 32px; margin: 0; background: transparent; cursor: pointer; position: relative; }
+#scrub::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(to right, var(--accent) var(--p, 0%), var(--rule) var(--p, 0%)); }
+#scrub::-moz-range-track { height: 2px; background: var(--rule); }
+#scrub::-moz-range-progress { height: 2px; background: var(--accent); }
+#scrub::-webkit-slider-thumb { -webkit-appearance: none; width: 11px; height: 11px; margin-top: -4.5px; border: 2px solid var(--accent); border-radius: 50%; background: var(--ivory); }
+#scrub::-moz-range-thumb { width: 11px; height: 11px; border: 2px solid var(--accent); border-radius: 50%; background: var(--ivory); }
+.timecode { white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: 0; color: var(--quiet); }
+.timecode strong { color: var(--ivory); font-weight: 400; }
+.transport-meta { min-width: 64px; text-align: right; color: var(--quiet); white-space: nowrap; }
+.keyboard-hint { position: fixed; z-index: 3; bottom: 104px; left: 48px; color: var(--quiet); font-size: 9px; transition: color .6s; }
+body.idle .masthead, body.idle .chapters, body.idle .story, body.idle .edition, body.idle .keyboard-hint { opacity: .32; }
+body.idle .transport { opacity: .15; }
+.masthead, .chapters, .story, .edition, .keyboard-hint, .transport { transition: color .6s, opacity .35s; }
+@media (max-width: 850px) { .masthead-center, .edition, .keyboard-hint { display: none; } .chapters { left: 34px; width: 145px; } .story { right: 34px; bottom: 132px; width: 40vw; } .story-title { font-size: clamp(42px, 7vw, 70px); } .masthead { left: 34px; right: 34px; } .transport { left: 34px; right: 34px; } }
+@media (max-width: 620px) {
+  .frame { inset: 9px; } .masthead { top: 24px; left: 24px; right: 24px; } .brand-mark { font-size: 37px; } .brand-lines { gap: 2px; padding-left: 11px; } .brand-lines strong { font-size: 9px; } .brand-lines small { font-size: 7px; } .masthead-actions { gap: 4px; } .masthead-actions .icon-btn { min-width: 30px; padding: 0 5px; border: 0; } .masthead-actions .button-label { display: none; }
+  .chapters { top: auto; bottom: 117px; left: 24px; right: 24px; width: auto; transform: none; overflow-x: auto; scrollbar-width: none; } .chapters::-webkit-scrollbar { display: none; } .rail-label, .rail-foot { display: none; } .chapter-list { flex-direction: row; border-left: 0; border-bottom: 1px solid var(--rule); width: max-content; min-width: 100%; justify-content: space-between; } .chapter-btn { width: auto; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 7px 9px; font-size: 9px; letter-spacing: 0; } .chapter-btn::before { left: 3px; right: 3px; top: auto; bottom: -2px; width: auto; height: 3px; } .chapter-btn .chapter-num { font-size: 8px; }
+  .story { left: 24px; right: 24px; bottom: 178px; width: auto; text-align: left; } .story-index { font-size: 9px; margin-bottom: 5px; } .story-title { font-size: clamp(52px, 13vw, 88px); } .story-rule { margin: 12px 0 9px; width: 40px; } .story-line { margin-left: 0; max-width: 270px; font-size: 9px; }
+  .transport { bottom: 25px; left: 24px; right: 24px; gap: 10px; padding-top: 9px; } .timecode { font-size: 9px; } .transport-meta { min-width: 30px; font-size: 9px; } .transport .icon-btn { min-width: 24px; }
 }
-canvas { display: block; width: 100%; height: 100%; cursor: pointer; touch-action: manipulation; }
-body.idle canvas { cursor: none; }
-.ui {
-  position: fixed;
-  left: 50%;
-  bottom: max(16px, env(safe-area-inset-bottom));
-  transform: translateX(-50%);
-  width: min(760px, calc(100% - 32px));
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 12px;
-  background: var(--chrome);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  backdrop-filter: blur(14px) saturate(1.2);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
-  transition: opacity .35s ease, transform .35s ease;
-}
-body.idle .ui:not(:focus-within) { opacity: 0; transform: translate(-50%, 8px); pointer-events: none; }
-.ui button {
-  flex: none;
-  height: 34px;
-  min-width: 34px;
-  padding: 0 8px;
-  display: grid;
-  place-items: center;
-  background: transparent;
-  border: 0;
-  border-radius: 9px;
-  color: var(--text);
-  font: 500 12px/1 var(--font-mono);
-  letter-spacing: .04em;
-  cursor: pointer;
-}
-.ui button:hover { background: rgba(255, 255, 255, .07); }
-.ui button:focus-visible, .ui input:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
-.ui button[aria-pressed="true"] { color: var(--ember); }
-.ui svg { width: 18px; height: 18px; fill: currentColor; }
-.track { position: relative; flex: 1; min-width: 0; height: 34px; display: flex; align-items: center; }
-.ticks { position: absolute; inset: 0; pointer-events: none; }
-.ticks span { position: absolute; top: 9px; width: 1px; height: 16px; background: var(--muted); opacity: .45; }
-input[type="range"] {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 34px;
-  margin: 0;
-  background: transparent;
-  cursor: pointer;
-  position: relative;
-}
-input[type="range"]::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(to right, var(--ember) var(--p, 0%), rgba(255,255,255,.18) var(--p, 0%)); border-radius: 2px; }
-input[type="range"]::-moz-range-track { height: 2px; background: rgba(255,255,255,.18); border-radius: 2px; }
-input[type="range"]::-moz-range-progress { height: 2px; background: var(--ember); }
-input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -5px; border-radius: 50%; background: var(--text); border: 0; box-shadow: 0 0 0 3px rgba(255,138,42,.35); }
-input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--text); border: 0; }
-.tc { flex: none; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 9ch; text-align: right; }
-@media (max-width: 520px) {
-  .ui { gap: 4px; padding: 6px 8px; }
-  .tc { display: none; }
-}
+@media (max-height: 520px) and (min-width: 621px) { .chapters { top: 47%; } .story { bottom: 100px; } .story-title { font-size: 42px; } .story-line, .story-rule, .rail-foot { display: none; } .keyboard-hint { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
 </style>
 </head>
 <body>
-<canvas id="stage" aria-label="Animated katana iaijutsu sequence: a sheathed blade is drawn, cuts open a rift that reveals a burning eye, and is sheathed again." role="img"></canvas>
-<div class="ui" id="ui">
-  <button id="restart" type="button" aria-label="Restart from the beginning"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM9.5 12 18 5.5v13z"/></svg></button>
-  <button id="play" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" id="playIcon"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
-  <div class="track">
-    <div class="ticks" id="ticks"></div>
-    <input id="scrub" type="range" min="0" max="14630" step="1" value="0" aria-label="Timeline position">
+<canvas id="stage" aria-label="A seven-movement animated katana film: a sheathed blade is drawn, cuts open a rift revealing a burning eye, then returns to rest." role="img"></canvas>
+<div class="film-grain" aria-hidden="true"></div><div class="frame" aria-hidden="true"></div>
+<header class="masthead">
+  <div class="brand" aria-label="Ember Moon"><div class="brand-mark">焔<span>月</span></div><div class="brand-lines"><strong>EMBER MOON</strong><small>AN IAI FILM / NO. 07</small></div></div>
+  <span class="masthead-center">A BLADE. A BREATH. A WORLD BETWEEN.</span>
+  <div class="masthead-actions">
+    <button id="sound" class="icon-btn" type="button" aria-label="Turn sound on" aria-pressed="false"><svg viewBox="0 0 24 24" id="soundIcon" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m16 9 5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span class="button-label" id="soundLabel">SOUND OFF</span></button>
+    <button id="fullscreen" class="icon-btn" type="button" aria-label="Enter fullscreen" title="Fullscreen (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6v2H5v4zm12-6h6v6h-2V5h-4zM3 15h2v4h4v2H3zm16 0h2v6h-6v-2h4z"/></svg></button>
   </div>
-  <span class="tc" id="tc">00:00:00</span>
-  <button id="speed" type="button" aria-label="Playback speed">1×</button>
-  <button id="sound" type="button" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24" id="soundIcon"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m16 9 5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
+</header>
+<div class="edition" aria-hidden="true">A MOTION PIECE IN SEVEN MOVEMENTS<br><b>刀</b> &nbsp; 14.63 SECONDS / 24 FPS</div>
+<nav class="chapters" aria-label="Film chapters"><div class="rail-label">THE SEVEN MOVEMENTS &nbsp; / &nbsp; 七幕</div><div class="chapter-list" id="chapterList"></div><div class="rail-foot">SELECT A MOVEMENT TO SEEK<br>← → STEP FRAME BY FRAME</div></nav>
+<section class="story" aria-label="Current chapter"><span class="story-index" id="chapterIndex">00 / SEVEN MOVEMENTS</span><h1 class="story-title" id="chapterTitle">Stillness</h1><span class="story-rule" aria-hidden="true"></span><p class="story-line" id="chapterLine">BEFORE THE BLADE, THERE IS BREATH.</p></section>
+<div class="keyboard-hint" aria-hidden="true">SPACE &nbsp; PLAY / PAUSE &nbsp; · &nbsp; R &nbsp; REPLAY &nbsp; · &nbsp; M &nbsp; SOUND</div>
+<div class="transport" role="group" aria-label="Film controls">
+  <button id="restart" class="icon-btn" type="button" aria-label="Restart from the beginning" title="Restart (R)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM9.5 12 18 5.5v13z"/></svg></button>
+  <button id="play" class="icon-btn play-btn" type="button" aria-label="Pause" title="Play / pause (Space)"><svg viewBox="0 0 24 24" id="playIcon" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+  <span class="timecode"><strong id="tc">00:00</strong> / 00:14</span>
+  <div class="timeline"><div class="ticks" id="ticks" aria-hidden="true"></div><input id="scrub" type="range" min="0" max="14630" step="1" value="0" aria-label="Timeline position"></div>
+  <span class="transport-meta" id="frameCounter" aria-hidden="true">F 000</span>
+  <button id="speed" class="icon-btn" type="button" aria-label="Playback speed: 1 times" title="Playback speed">1×</button>
 </div>
 <script>
 (() => {
@@ -154,7 +162,7 @@ function resize() {
   dpr = Math.min(2, window.devicePixelRatio || 1);
   const w = innerWidth, h = innerHeight;
   cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-  fit = Math.min(w / W, h / H);
+  fit = Math.min(w / W, h / H) * (w < 620 && h > w ? 1.5 : 1);
   ox = (w - W * fit) / 2; oy = (h - H * fit) / 2;
 }
 addEventListener("resize", resize);
@@ -173,9 +181,8 @@ const grainTile = (() => {
 })();
 const grainPattern = ctx.createPattern(grainTile, "repeat");
 
-let sealCanvas = null, cardLight = null, cardDark = null;
+let sealCanvas = null;
 const DISPLAY = '800 {s}px "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif';
-const MONO = '500 {s}px "DM Mono", ui-monospace, Menlo, monospace';
 const font = (tpl, s) => tpl.replace("{s}", s);
 
 function superellipse(g, r, n, jitter, rr) {
@@ -205,28 +212,9 @@ function buildSeal() {
   for (let i = 0; i < 14; i++) { const y = -150 + r() * 300; g.beginPath(); g.moveTo(-160, y); g.lineTo(160, y + (r() - .5) * 30); g.stroke(); }
   sealCanvas = c;
 }
-function buildCard(dark) {
-  const s = 2, c = makeCanvas(600 * s, 230 * s), g = c.getContext("2d");
-  g.scale(s, s);
-  const fg = dark ? "#f3ede4" : "#151114";
-  g.fillStyle = fg; g.textBaseline = "alphabetic";
-  g.font = font(DISPLAY, 78); g.fillText("焔月", 0, 76);
-  g.font = font(MONO, 14); g.fillText("EMBER MOON", 182, 38);
-  g.globalAlpha = .6; g.font = font(MONO, 12); g.fillText("NO.07 — IAI STUDY", 182, 60); g.globalAlpha = 1;
-  g.fillStyle = dark ? "#1b1213" : "#151114"; g.fillRect(0, 96, 296, 60);
-  if (dark) { g.strokeStyle = "#de381a"; g.lineWidth = 1.5; g.strokeRect(.75, 96.75, 294.5, 58.5); }
-  g.fillStyle = "#e8401c"; g.font = font(DISPLAY, 38); g.fillText("居合・月裂", 16, 140);
-  for (let i = 0; i < 4; i++) { g.globalAlpha = i % 2 ? .45 : 1; g.fillRect(308 + i * 13, 134, 7, 7); }
-  g.globalAlpha = .55; g.fillStyle = fg; g.font = font(MONO, 11); g.fillText("IAIJUTSU · LUNAR REND · 14.6 SEC · 24 FPS", 0, 184);
-  return c;
-}
-function buildAssets() { buildSeal(); cardLight = buildCard(false); cardDark = buildCard(true); }
-buildAssets();
+buildSeal();
 if (document.fonts && document.fonts.load) {
-  Promise.all([
-    document.fonts.load(font(DISPLAY, 80), "焔月居合・裂残心零静壱抜刀弐一閃参眼肆渦伍納陸"),
-    document.fonts.load(font(MONO, 14), "EMBER MOON 0123")
-  ]).then(buildAssets, () => {});
+  document.fonts.load(font(DISPLAY, 80), "焔月居合・裂残心零静壱抜刀弐一閃参眼肆渦伍納陸").then(buildSeal, () => {});
 }
 
 /* ---------- geometry helpers ---------- */
@@ -513,13 +501,80 @@ const drops = Array.from({ length: 52 }, () => ({ x: R1() * W, y: R1() * H, r: 2
 const seals = Array.from({ length: 26 }, () => ({ a: R1() * TAU, d: 90 + R1() * 130, r: 1.5 + R1() * 5 }));
 const LOOK = [[4.3, 0, 0], [5.3, 0, 0], [5.42, -.32, .06], [6.2, -.32, .06], [6.32, .3, -.04], [7.0, .3, -.04], [7.15, 0, 0]];
 const CROSS = [[9.32, 34 * DEG], [9.47, -48 * DEG], [9.6, 6 * DEG]];
-const CHAPTERS = [[0, "零", "静", "STILLNESS"], [.93, "壱", "抜刀", "THE DRAW"], [3.03, "弐", "一閃", "ONE FLASH"], [4.0, "参", "裂眼", "THE RIFT"], [8.0, "肆", "渦", "MAELSTROM"], [9.95, "伍", "納刀", "SHEATHE"], [12.2, "陸", "残心", "ZANSHIN"]];
+const CHAPTERS = [
+  [0, "零", "静", "STILLNESS", "BEFORE THE BLADE, THERE IS BREATH."],
+  [.93, "壱", "抜刀", "THE DRAW", "THE FIRST CUT IS THROUGH SILENCE."],
+  [3.03, "弐", "一閃", "ONE FLASH", "ONE MOMENT. ONE UNBROKEN LINE."],
+  [4.0, "参", "裂眼", "THE RIFT", "SOMETHING ON THE OTHER SIDE LOOKS BACK."],
+  [8.0, "肆", "渦", "MAELSTROM", "THE EYE BECOMES THE STORM."],
+  [9.95, "伍", "納刀", "SHEATHE", "WHAT WAS OPEN MUST BE CLOSED."],
+  [12.2, "陸", "残心", "ZANSHIN", "THE BODY IS STILL. THE MIND REMAINS."]
+];
 
 /* ---------- scene pieces ---------- */
+const skyMarks = (() => { const r = rng(702); return Array.from({ length: 95 }, () => ({ x: r() * W, y: r() * 850, size: .5 + r() * 1.6, phase: r() * TAU })); })();
+function drawMoon(t, D) {
+  const x = 1490, y = 425, R = 292;
+  ctx.save();
+  if (D > 0) {
+    const halo = ctx.createRadialGradient(x, y, R * .55, x, y, R * 2.3);
+    halo.addColorStop(0, `rgba(234,72,31,${.26 * D})`);
+    halo.addColorStop(.45, `rgba(154,31,20,${.11 * D})`);
+    halo.addColorStop(1, "rgba(154,31,20,0)");
+    ctx.fillStyle = halo; ctx.fillRect(x - R * 2.3, y - R * 2.3, R * 4.6, R * 4.6);
+  }
+  const face = ctx.createRadialGradient(x - R * .32, y - R * .34, 10, x, y, R);
+  face.addColorStop(0, rgba(mix([247, 238, 220], [48, 16, 17], D), .78));
+  face.addColorStop(.78, rgba(mix([225, 210, 188], [18, 8, 13], D), .88));
+  face.addColorStop(1, rgba(mix([208, 181, 151], [8, 4, 8], D), .92));
+  ctx.fillStyle = face; ctx.beginPath(); ctx.arc(x, y, R, 0, TAU); ctx.fill();
+  ctx.save(); ctx.beginPath(); ctx.arc(x, y, R - 3, 0, TAU); ctx.clip();
+  const r = rng(609);
+  for (let i = 0; i < 37; i++) {
+    const a = r() * TAU, d = Math.sqrt(r()) * R * .85, cr = 10 + r() * 55;
+    const px = x + Math.cos(a) * d, py = y + Math.sin(a) * d, start = r() * TAU;
+    ctx.strokeStyle = D > .5 ? `rgba(255,116,64,${(.035 + r() * .045) * D})` : `rgba(122,91,75,${(.035 + r() * .055) * (1 - D)})`;
+    ctx.lineWidth = 1 + r() * 3; ctx.beginPath(); ctx.arc(px, py, cr, start, start + Math.PI * (.4 + r())); ctx.stroke();
+  }
+  ctx.restore();
+  ctx.strokeStyle = rgba(mix([166, 75, 53], [255, 104, 49], D), .32 + D * .48);
+  ctx.lineWidth = 1.5 + D * 3; ctx.beginPath(); ctx.arc(x, y, R + 2, 0, TAU); ctx.stroke();
+  ctx.strokeStyle = rgba(mix([166, 75, 53], [255, 104, 49], D), .14 + D * .15);
+  ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y, R + 28, -.28, Math.PI * 1.34); ctx.stroke();
+  ctx.restore();
+}
+const landscapePaths = [[965, 105, .055, 0], [1050, 128, .085, 89]].map(([base, rise, alpha, shift]) => {
+  const path = new Path2D(); path.moveTo(-W, H * 2);
+  for (let x = -W; x <= W * 2; x += 35) {
+    const shape = Math.abs(noise1(x * .0018 + shift) * .68 + noise1(x * .006 + shift) * .24 + noise1(x * .018 + shift) * .08);
+    path.lineTo(x, base - shape * rise);
+  }
+  path.lineTo(W * 2, H * 2); path.closePath();
+  return [path, alpha];
+});
+function drawLandscape(D) {
+  ctx.save();
+  for (const [path, alpha] of landscapePaths) {
+    ctx.fillStyle = D > .5 ? `rgba(215,69,40,${alpha * D})` : `rgba(60,43,39,${alpha * (1 - D)})`;
+    ctx.fill(path);
+  }
+  ctx.strokeStyle = D > .5 ? `rgba(255,102,53,${.13 * D})` : `rgba(123,81,62,${.13 * (1 - D)})`;
+  ctx.lineWidth = 1;
+  for (let i = 0; i < 4; i++) { const y = 927 + i * 31; ctx.beginPath(); ctx.moveTo(-W, y); ctx.lineTo(W * 2, y); ctx.stroke(); }
+  ctx.restore();
+}
 function drawBG(D, t) {
   ctx.fillStyle = rgba(C.paper); ctx.fillRect(-W, -H, W * 3, H * 3);
   if (D < 1) { ctx.globalAlpha = 1 - D; ctx.fillStyle = grainPattern; ctx.fillRect(-W, -H, W * 3, H * 3); ctx.globalAlpha = 1; }
   if (D > 0) { ctx.fillStyle = rgba(C.night, D); ctx.fillRect(-W, -H, W * 3, H * 3); }
+  if (D > .05) {
+    for (const star of skyMarks) {
+      ctx.fillStyle = `rgba(255,205,162,${(.17 + .14 * Math.sin(t * 2 + star.phase)) * D})`;
+      ctx.fillRect(star.x, star.y, star.size, star.size);
+    }
+  }
+  drawMoon(t, D);
+  drawLandscape(D);
   const v = ctx.createRadialGradient(960, 540, 320, 960, 540, 1250);
   v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, D > .5 ? `rgba(0,0,0,${.7 * D})` : `rgba(70,45,30,${.2 * (1 - D)})`);
   ctx.fillStyle = v; ctx.fillRect(-W, -H, W * 3, H * 3);
@@ -936,43 +991,6 @@ function drawSplats(t) {
     if (r > .5) splat(s.x, s.y, r, s.seed, s.red ? rgba(C.verm, .95) : rgba(C.ink, .96));
   }
 }
-let introStart = performance.now();
-function drawTitle(t, D) {
-  if (!cardLight) return;
-  const intro = clamp((performance.now() - introStart) / 450);
-  let v = 0;
-  if (t < 3.15) v = 1; else if (t < 3.4) v = 1 - seg(t, 3.15, 3.4); else if (t >= 13.4) v = seg(t, 13.4, 13.75);
-  v = Math.min(v, intro);
-  if (v <= 0) return;
-  const cw = 600, chh = 230, x = 64, y = 54;
-  const q = Math.floor(t * 30) + Math.floor(performance.now() / 33), r = rng(q);
-  const slices = 10;
-  for (let i = 0; i < slices; i++) {
-    if (v < 1 && r() > v + .15) continue;
-    const off = v < 1 ? (r() - .5) * 60 * (1 - v) : 0, sy = i * chh / slices;
-    for (const [img, a] of [[cardLight, 1 - D], [cardDark, D]]) {
-      if (a <= .01) continue;
-      ctx.globalAlpha = a * v;
-      ctx.drawImage(img, 0, sy * 2, cw * 2, chh / slices * 2, x + off, y + sy, cw, chh / slices);
-    }
-  }
-  ctx.globalAlpha = 1;
-}
-function chapterAt(t) { let c = CHAPTERS[0]; for (const ch of CHAPTERS) if (t >= ch[0]) c = ch; return c; }
-function drawHUD(t, D) {
-  const ch = chapterAt(t), fg = mix([30, 24, 26], [243, 237, 228], D);
-  const fresh = seg(t, ch[0], ch[0] + .35);
-  ctx.save(); ctx.textAlign = "right"; ctx.textBaseline = "alphabetic";
-  ctx.globalAlpha = .82 * (.4 + .6 * fresh);
-  ctx.fillStyle = rgba(fg); ctx.font = font(DISPLAY, 34); ctx.fillText(ch[1], W - 64, 92);
-  ctx.font = font(MONO, 13); ctx.fillText(`${ch[2]} · ${ch[3]}`, W - 64, 118);
-  ctx.globalAlpha = .55; ctx.font = font(MONO, 12);
-  const f = Math.floor(t * FPS), sec = Math.floor(t), fr = f % FPS;
-  ctx.fillText(`TC 00:${String(sec).padStart(2, "0")}:${String(fr).padStart(2, "0")} · F${String(f).padStart(3, "0")}`, W - 64, 140);
-  ctx.fillStyle = rgba(C.verm); ctx.globalAlpha = .9; ctx.fillRect(W - 64 - 120 * (t / T), 152, 120 * (t / T), 2);
-  ctx.globalAlpha = .2; ctx.fillStyle = rgba(fg); ctx.fillRect(W - 184, 152, 120, 2);
-  ctx.restore();
-}
 function drawFlashOverlay(t) {
   for (const [ti, A, col] of FLASHES) {
     if (t < ti) continue;
@@ -986,7 +1004,7 @@ function drawFlashOverlay(t) {
 function render(t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
-  ctx.fillStyle = "#000"; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = rgba(mix(C.paper, C.night, darkAt(t))); ctx.fillRect(0, 0, cv.width, cv.height);
   ctx.setTransform(dpr * fit, 0, 0, dpr * fit, dpr * ox, dpr * oy);
   const D = darkAt(t), sh = shakeAt(t), st = swordState(t);
   if (t < 9.95) {
@@ -1020,8 +1038,6 @@ function render(t) {
     if (t < 11) withCam(t, sh, () => drawSplats(t));
   }
   drawFlashOverlay(t);
-  drawTitle(t, t < 9.95 ? D : 0);
-  drawHUD(t, t < 9.95 ? D : 0);
 }
 
 /* ---------- audio ---------- */
@@ -1074,7 +1090,35 @@ function fire(prev, now, wrapped) {
 /* ---------- transport ---------- */
 let t = 0, playing = !RM, speed = 1, last = performance.now();
 const $ = id => document.getElementById(id);
-const scrub = $("scrub"), tc = $("tc"), playBtn = $("play"), speedBtn = $("speed"), soundBtn = $("sound");
+const scrub = $("scrub"), tc = $("tc"), playBtn = $("play"), speedBtn = $("speed"), soundBtn = $("sound"), fullscreenBtn = $("fullscreen");
+const chapterButtons = CHAPTERS.map(([at, , ja, en], index) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "chapter-btn";
+  button.innerHTML = `<span class="chapter-num">${String(index + 1).padStart(2, "0")}</span><span>${en}</span>`;
+  button.setAttribute("aria-label", `Chapter ${index + 1}: ${en.toLowerCase()}, ${ja}`);
+  button.addEventListener("click", () => { t = at; setPlaying(false); poke(); });
+  $("chapterList").appendChild(button);
+  return button;
+});
+let currentChapter = -1;
+function updateChapter() {
+  const index = CHAPTERS.findLastIndex(ch => t >= ch[0]);
+  if (index === currentChapter) return;
+  currentChapter = index;
+  const ch = CHAPTERS[index];
+  $("chapterIndex").textContent = `${String(index + 1).padStart(2, "0")} / 07   —   ${ch[2]}`;
+  $("chapterTitle").textContent = ch[3].toLowerCase().replace(/\b\w/g, letter => letter.toUpperCase());
+  $("chapterLine").textContent = ch[4];
+  chapterButtons.forEach((button, i) => { if (i === index) button.setAttribute("aria-current", "step"); else button.removeAttribute("aria-current"); });
+  if (innerWidth <= 620) chapterButtons[index].scrollIntoView({ inline: "nearest", block: "nearest", behavior: RM ? "instant" : "smooth" });
+}
+function toggleFullscreen() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen?.();
+}
+fullscreenBtn.addEventListener("click", toggleFullscreen);
+document.addEventListener("fullscreenchange", () => fullscreenBtn.setAttribute("aria-label", document.fullscreenElement ? "Exit fullscreen" : "Enter fullscreen"));
 const ICON_PLAY = '<path d="M7 5v14l12-7z"/>', ICON_PAUSE = '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>';
 const ICON_SOUND_ON = '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
 const ICON_SOUND_OFF = $("soundIcon").innerHTML;
@@ -1085,21 +1129,24 @@ function setPlaying(p) {
   if (!p) document.body.classList.remove("idle"); else poke();
 }
 playBtn.addEventListener("click", () => setPlaying(!playing));
-$("restart").addEventListener("click", () => { t = 0; introStart = performance.now(); setPlaying(true); });
-speedBtn.addEventListener("click", () => { speed = speed === 1 ? .5 : speed === .5 ? .25 : 1; speedBtn.textContent = speed === 1 ? "1×" : speed === .5 ? "½×" : "¼×"; });
+$("restart").addEventListener("click", () => { t = 0; setPlaying(true); });
+speedBtn.addEventListener("click", () => { speed = speed === 1 ? .5 : speed === .5 ? .25 : 1; speedBtn.textContent = speed === 1 ? "1×" : speed === .5 ? "½×" : "¼×"; speedBtn.setAttribute("aria-label", `Playback speed: ${speed} times`); });
 soundBtn.addEventListener("click", async () => {
   soundOn = !soundOn;
   soundBtn.setAttribute("aria-pressed", String(soundOn));
   $("soundIcon").innerHTML = soundOn ? ICON_SOUND_ON : ICON_SOUND_OFF;
   if (soundOn) { try { await ensureAudio(); } catch (e) { soundOn = false; soundBtn.setAttribute("aria-pressed", "false"); $("soundIcon").innerHTML = ICON_SOUND_OFF; } }
+  $("soundLabel").textContent = soundOn ? "SOUND ON" : "SOUND OFF";
+  soundBtn.setAttribute("aria-label", soundOn ? "Turn sound off" : "Turn sound on");
 });
-scrub.addEventListener("input", () => { t = scrub.value / 1000; });
-cv.addEventListener("click", () => { if (!playing) setPlaying(true); else { t = 0; introStart = performance.now(); } });
+scrub.addEventListener("input", () => { t = scrub.value / 1000; updateChapter(); });
+cv.addEventListener("click", () => setPlaying(!playing));
 addEventListener("keydown", e => {
   if (e.target === scrub && (e.key === "ArrowLeft" || e.key === "ArrowRight")) return;
   if (e.key === " " && e.target.tagName !== "BUTTON") { e.preventDefault(); setPlaying(!playing); }
-  else if (e.key === "r" || e.key === "R") { t = 0; introStart = performance.now(); }
+  else if (e.key === "r" || e.key === "R") { t = 0; setPlaying(true); }
   else if (e.key === "m" || e.key === "M") soundBtn.click();
+  else if (e.key === "f" || e.key === "F") toggleFullscreen();
   else if (e.key === "ArrowRight" || e.key === ".") { setPlaying(false); t = Math.min(T - .001, t + 1 / FPS); }
   else if (e.key === "ArrowLeft" || e.key === ",") { setPlaying(false); t = Math.max(0, t - 1 / FPS); }
   poke();
@@ -1118,10 +1165,13 @@ function tick(now) {
     if (soundOn && AC && speed === 1) fire(prev, t, wrapped);
   }
   render(t);
+  document.body.classList.toggle("night-scene", darkAt(t) > .55 && t < 9.95);
+  updateChapter();
   if (document.activeElement !== scrub) scrub.value = Math.round(t * 1000);
   scrub.style.setProperty("--p", (t / T * 100) + "%");
   const f = Math.floor(t * FPS);
-  tc.textContent = `00:${String(Math.floor(t)).padStart(2, "0")}:${String(f % FPS).padStart(2, "0")}`;
+  tc.textContent = `00:${String(Math.floor(t)).padStart(2, "0")}`;
+  $("frameCounter").textContent = `F ${String(f).padStart(3, "0")}`;
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
