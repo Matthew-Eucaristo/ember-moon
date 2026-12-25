@@ -1,6 +1,6 @@
 # 焔月 Ember Moon — Iai Study
 
-A 14.6-second katana motion piece drawn live in the browser with Canvas 2D. One HTML file, no build step, no libraries.
+A 14.6-second katana motion piece drawn live in the browser with Canvas 2D, presented in a cinematic seven-chapter viewing room. One HTML file, no build step, no libraries.
 
 **[▶ Watch it live](https://matthew-eucaristo.github.io/ember-moon/)**
 
@@ -22,12 +22,12 @@ A 14.6-second katana motion piece drawn live in the browser with Canvas 2D. One 
 
 | Key | Action |
 |---|---|
-| `Space` | Play / pause |
+| `Space` or click the film | Play / pause |
 | `R` | Restart |
 | `M` | Sound on / off (synthesized with WebAudio, off by default) |
 | `←` `→` | Step one frame |
 
-The transport bar has a scrubber with chapter ticks and ½× / ¼× speed.
+The transport bar has a scrubber with chapter ticks and ½× / ¼× speed. Select a chapter to jump directly to its opening frame; the chapter strip follows playback on smaller screens. Sound is synthesized with WebAudio and starts off. The viewer adapts to mobile screens and honors reduced-motion preferences.
 
 ## How it works
 
