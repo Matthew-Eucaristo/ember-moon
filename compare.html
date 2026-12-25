@@ -23,6 +23,10 @@ main { max-width:1900px; margin:auto; padding:clamp(24px,3.5vw,52px) clamp(20px,
 h1 { font:800 clamp(34px,4.5vw,68px)/1.1 var(--serif); margin:14px 0 }
 .intro { color:var(--gold); font-size:12px; line-height:1.8; margin:0 0 34px; max-width:680px }
 .sync { display:flex; align-items:center; gap:18px; margin:0 0 32px; padding:17px 20px; border:1px solid var(--hair); background:var(--panel) }
+.sync button { flex:none; padding:10px 12px; border:1px solid var(--hair); background:transparent; color:var(--cream); font:10px var(--mono); letter-spacing:.1em; cursor:pointer; white-space:nowrap }
+.sync button:hover,.sync button:focus-visible { border-color:var(--flame); color:var(--flame) }
+.sync button:focus-visible,.sync input:focus-visible { outline:2px solid var(--gold); outline-offset:3px }
+.sync button:disabled { opacity:.4; cursor:wait }
 .sync label { color:var(--gold); font-size:10px; letter-spacing:.17em; white-space:nowrap }
 .sync input { flex:1; min-width:0; accent-color:var(--flame); cursor:pointer }
 .sync output { font-size:11px; color:var(--cream); font-variant-numeric:tabular-nums; white-space:nowrap }
@@ -32,7 +36,7 @@ article { min-width:0; border-top:1px solid var(--flame) }
 h2 { font:800 clamp(18px,2vw,26px) var(--serif); margin:0 }
 .open { color:var(--gold); font-size:10px; letter-spacing:.1em; text-decoration:none; white-space:nowrap }
 .frame { height:clamp(480px,55vh,740px); background:#09060a; border:1px solid var(--hair); overflow:hidden }
-iframe { display:block; width:100%; height:100%; border:0 }
+iframe { display:block; width:100%; height:100%; border:0; pointer-events:none }
 .caption { color:var(--gold); font-size:11px; line-height:1.7; margin:15px 0 0 }
 footer { border-top:1px solid var(--hair); margin-top:32px; padding-top:20px; color:var(--gold); font-size:11px; line-height:1.8 }
 @media(max-width:800px) { .grid { grid-template-columns:1fr } .frame { height:min(70vh,620px); min-height:440px } }
@@ -44,42 +48,94 @@ footer { border-top:1px solid var(--hair); margin-top:32px; padding-top:20px; co
 <main>
   <div class="eyebrow">Archive / A study in evolution</div>
   <h1>One film. Two ways to see it.</h1>
-  <p class="intro">The original and reimagined editions share the same hand-drawn, 14.6-second Canvas film. Scrub both editions to the same frame, or use their individual controls below.</p>
-  <div class="sync"><label for="compareFrame">SCRUB BOTH FILMS</label><input id="compareFrame" type="range" min="0" max="14630" step="1" value="5500"><output id="compareTime" for="compareFrame">00:05:12</output></div>
+  <p class="intro">The original and reimagined editions share the same hand-drawn, 14.6-second Canvas film. Both films play together, frame for frame. Use the shared controls to pause, restart, or compare any moment.</p>
+  <div class="sync"><button id="toggleBoth" type="button" aria-label="Play both films" disabled>▶ PLAY BOTH</button><button id="restartBoth" type="button" aria-label="Restart both films" disabled>↺</button><label for="compareFrame">SHARED TIMELINE</label><input id="compareFrame" type="range" min="0" max="14630" step="1" value="0"><output id="compareTime" for="compareFrame" aria-live="off">00:00:00</output></div>
   <div class="grid" aria-label="Original and reimagined editions side by side">
     <article>
       <div class="card-heading"><h2>01 / The original</h2><a class="open" href="original.html" target="_blank" rel="noopener">OPEN FULL SCREEN ↗</a></div>
-      <div class="frame"><iframe id="original" src="original.html" title="Original Ember Moon interactive film" loading="eager" allow="autoplay"></iframe></div>
+      <div class="frame"><iframe id="original" src="original.html" title="Original Ember Moon interactive film" loading="eager" allow="autoplay" tabindex="-1"></iframe></div>
       <p class="caption">Full-bleed canvas, floating controls, and the first seven-movement sequence.</p>
     </article>
     <article>
       <div class="card-heading"><h2>02 / Reimagined</h2><a class="open" href="./" target="_blank" rel="noopener">OPEN FULL SCREEN ↗</a></div>
-      <div class="frame"><iframe id="reimagined" src="./" title="Reimagined Ember Moon interactive film" loading="eager" allow="autoplay"></iframe></div>
+      <div class="frame"><iframe id="reimagined" src="./" title="Reimagined Ember Moon interactive film" loading="eager" allow="autoplay" tabindex="-1"></iframe></div>
       <p class="caption">The same motion piece in a cinematic viewing room with chapter navigation.</p>
     </article>
   </div>
-  <footer>Both editions are interactive. Scrubbing above pauses both films; play each film separately using its own controls. On a narrow screen, scroll down to see the second edition.</footer>
+  <footer>One shared clock drives both editions. Sound is off by default. On a narrow screen, scroll down to see the second edition.</footer>
 </main>
 <script>
 const slider = document.getElementById("compareFrame");
 const output = document.getElementById("compareTime");
+const toggle = document.getElementById("toggleBoth");
+const restart = document.getElementById("restartBoth");
 const frames = [document.getElementById("original"), document.getElementById("reimagined")];
-function seekBoth() {
-  const seconds = Number(slider.value) / 1000;
+const ready = new Set();
+const duration = 14630;
+let position = 0;
+let playing = false;
+let startedAt = 0;
+let lastSync = 0;
+
+function showPosition() {
+  slider.value = Math.round(position);
+  const seconds = position / 1000;
   const frame = Math.floor(seconds * 24);
   output.textContent = `00:${String(Math.floor(seconds)).padStart(2, "0")}:${String(frame % 24).padStart(2, "0")}`;
-  for (const frameElement of frames) {
-    const document = frameElement.contentDocument;
-    const play = document?.getElementById("play");
-    const scrub = document?.getElementById("scrub");
-    if (!play || !scrub) continue;
-    if (play.getAttribute("aria-label") === "Pause") play.click();
+}
+function syncFrames() {
+  showPosition();
+  for (const frame of ready) {
+    const scrub = frame.contentDocument.getElementById("scrub");
     scrub.value = slider.value;
     scrub.dispatchEvent(new Event("input", { bubbles: true }));
   }
 }
-slider.addEventListener("input", seekBoth);
-for (const frame of frames) frame.addEventListener("load", seekBoth);
+function setPlaying(next) {
+  if (ready.size !== frames.length) return;
+  if (playing) position = (performance.now() - startedAt) % duration;
+  playing = next;
+  if (!next) syncFrames();
+  else { syncFrames(); startedAt = performance.now() - position; lastSync = performance.now(); }
+  for (const frame of frames) {
+    const play = frame.contentDocument.getElementById("play");
+    if ((play.getAttribute("aria-label") === "Pause") !== next) play.click();
+  }
+  toggle.textContent = next ? "Ⅱ PAUSE BOTH" : "▶ PLAY BOTH";
+  toggle.setAttribute("aria-label", next ? "Pause both films" : "Play both films");
+}
+slider.addEventListener("input", () => {
+  const nextPosition = Number(slider.value);
+  setPlaying(false);
+  position = nextPosition;
+  syncFrames();
+});
+toggle.addEventListener("click", () => setPlaying(!playing));
+restart.addEventListener("click", () => { setPlaying(false); position = 0; setPlaying(true); });
+for (const frame of frames) frame.addEventListener("load", () => {
+  const doc = frame.contentDocument;
+  const style = doc.createElement("style");
+  style.textContent = ".ui,.deck { display:none !important }";
+  doc.head.appendChild(style);
+  const play = doc.getElementById("play");
+  if (play.getAttribute("aria-label") === "Pause") play.click();
+  ready.add(frame);
+  if (ready.size === frames.length) {
+    toggle.disabled = restart.disabled = false;
+    syncFrames();
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(true);
+  }
+});
+function tick(now) {
+  if (playing) {
+    position = (now - startedAt) % duration;
+    showPosition();
+    if (now - lastSync > 400) { syncFrames(); lastSync = now; }
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+document.addEventListener("visibilitychange", () => { if (document.hidden && playing) setPlaying(false); });
 </script>
 </body>
 </html>

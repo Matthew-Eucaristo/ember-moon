@@ -6,7 +6,7 @@ A 14.6-second katana motion piece drawn live in the browser with Canvas 2D, pres
 
 [![Ember Moon preview](preview.gif)](https://matthew-eucaristo.github.io/ember-moon/)
 
-**[Compare the original and reimagined editions](https://matthew-eucaristo.github.io/ember-moon/compare.html)** — view both interactive versions side by side and scrub to the same frame.
+**[Compare the original and reimagined editions](https://matthew-eucaristo.github.io/ember-moon/compare.html)** — play both versions together, pause, restart, and scrub to the same frame.
 
 ## Chapters
 
