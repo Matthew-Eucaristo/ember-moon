@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Editions — Ember Moon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme:dark; --ink:#100d0c; --panel:#181310; --cream:#efe5d8; --gold:#c99b69; --flame:#dc4a27; --hair:rgba(226,195,157,.18); --mono:"DM Mono",ui-monospace,monospace; --serif:"Shippori Mincho B1",serif }
+* { box-sizing:border-box }
+body { margin:0; background:var(--ink); color:var(--cream); font-family:var(--mono); -webkit-font-smoothing:antialiased }
+a { color:inherit }
+a:focus-visible { outline:2px solid var(--gold); outline-offset:4px }
+header { min-height:76px; padding:20px clamp(20px,3.5vw,58px); display:flex; align-items:center; justify-content:space-between; gap:20px; border-bottom:1px solid var(--hair) }
+.brand { font:800 22px var(--serif); letter-spacing:.16em; text-decoration:none; white-space:nowrap }
+.brand span { display:block; margin-top:4px; color:var(--gold); font:9px var(--mono); letter-spacing:.23em }
+.back { color:var(--gold); font:11px var(--mono); letter-spacing:.12em; text-decoration:none; text-align:right }
+.back:hover,.open:hover { color:var(--cream); text-decoration:underline }
+main { max-width:1900px; margin:auto; padding:clamp(24px,3.5vw,52px) clamp(20px,3.5vw,58px) 70px }
+.eyebrow { color:var(--flame); font-size:10px; letter-spacing:.27em; text-transform:uppercase }
+h1 { font:800 clamp(34px,4.5vw,68px)/1.1 var(--serif); margin:14px 0 }
+.intro { color:var(--gold); font-size:12px; line-height:1.8; margin:0 0 34px; max-width:680px }
+.sync { display:flex; align-items:center; gap:18px; margin:0 0 32px; padding:17px 20px; border:1px solid var(--hair); background:var(--panel) }
+.sync button { flex:none; padding:10px 12px; border:1px solid var(--hair); background:transparent; color:var(--cream); font:10px var(--mono); letter-spacing:.1em; cursor:pointer; white-space:nowrap }
+.sync button:hover,.sync button:focus-visible { border-color:var(--flame); color:var(--flame) }
+.sync button:focus-visible,.sync input:focus-visible { outline:2px solid var(--gold); outline-offset:3px }
+.sync button:disabled { opacity:.4; cursor:wait }
+.sync label { color:var(--gold); font-size:10px; letter-spacing:.17em; white-space:nowrap }
+.sync input { flex:1; min-width:0; accent-color:var(--flame); cursor:pointer }
+.sync output { font-size:11px; color:var(--cream); font-variant-numeric:tabular-nums; white-space:nowrap }
+.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,2vw,32px) }
+article { min-width:0; border-top:1px solid var(--flame) }
+.card-heading { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:17px 0 }
+h2 { font:800 clamp(18px,2vw,26px) var(--serif); margin:0 }
+.open { color:var(--gold); font-size:10px; letter-spacing:.1em; text-decoration:none; white-space:nowrap }
+.frame { height:clamp(480px,55vh,740px); background:#09060a; border:1px solid var(--hair); overflow:hidden }
+iframe { display:block; width:100%; height:100%; border:0; pointer-events:none }
+.caption { color:var(--gold); font-size:11px; line-height:1.7; margin:15px 0 0 }
+footer { border-top:1px solid var(--hair); margin-top:32px; padding-top:20px; color:var(--gold); font-size:11px; line-height:1.8 }
+@media(max-width:1250px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)) } .grid article:last-child { grid-column:1 / -1 } }
+@media(max-width:800px) { .grid { grid-template-columns:1fr } .grid article:last-child { grid-column:auto } .frame { height:min(70vh,620px); min-height:440px } }
+@media(max-width:520px) { header { min-height:65px } .brand { font-size:17px } .brand span { font-size:8px } .back { font-size:9px; max-width:115px } .frame { height:540px } .intro { margin-bottom:28px } .sync { flex-wrap:wrap; gap:12px; padding:14px } .sync label { width:100% } .sync input { flex:1 } }
+</style>
+</head>
+<body>
+<header><a class="brand" href="./">焔月 <span>EMBER MOON / IAI STUDY</span></a><a class="back" href="./">← BACK TO THE FILM</a></header>
+<main>
+  <div class="eyebrow">Archive / A study in evolution</div>
+  <h1>One film. Three ways to see it.</h1>
+  <p class="intro">Three editions of the same hand-drawn, 14.6-second Canvas film. They play together, frame for frame. Use the shared controls to pause, restart, or compare any moment.</p>
+  <div class="sync"><button id="toggleAll" type="button" aria-label="Play all three films" disabled>▶ PLAY ALL</button><button id="restartAll" type="button" aria-label="Restart all three films" disabled>↺</button><label for="compareFrame">SHARED TIMELINE</label><input id="compareFrame" type="range" min="0" max="14630" step="1" value="0"><output id="compareTime" for="compareFrame" aria-live="off">00:00:00</output></div>
+  <div class="grid" aria-label="Three Ember Moon editions side by side">
+    <article>
+      <div class="card-heading"><h2>01 / The original</h2><a class="open" href="original.html" target="_blank" rel="noopener">OPEN FULL SCREEN ↗</a></div>
+      <div class="frame"><iframe id="original" src="original.html" title="Original Ember Moon interactive film" loading="eager" allow="autoplay" tabindex="-1"></iframe></div>
+      <p class="caption">Full-bleed canvas, floating controls, and the first seven-movement sequence.</p>
+    </article>
+    <article>
+      <div class="card-heading"><h2>02 / Reimagined</h2><a class="open" href="./" target="_blank" rel="noopener">OPEN FULL SCREEN ↗</a></div>
+      <div class="frame"><iframe id="reimagined" src="./" title="Reimagined Ember Moon interactive film" loading="eager" allow="autoplay" tabindex="-1"></iframe></div>
+      <p class="caption">The same motion piece in a cinematic viewing room with chapter navigation.</p>
+    </article>
+    <article>
+      <div class="card-heading"><h2>03 / Moonlit</h2><a class="open" href="moonlit.html" target="_blank" rel="noopener">OPEN FULL SCREEN ↗</a></div>
+      <div class="frame"><iframe id="moonlit" src="moonlit.html" title="Moonlit Ember Moon interactive film" loading="eager" allow="autoplay" tabindex="-1"></iframe></div>
+      <p class="caption">An editorial cut with a lunar landscape, seven-movement story, and its own controls.</p>
+    </article>
+  </div>
+  <footer>One shared clock drives all three editions. Sound is off by default. On a narrow screen, scroll down to see every edition.</footer>
+</main>
+<script>
+const slider = document.getElementById("compareFrame");
+const output = document.getElementById("compareTime");
+const toggle = document.getElementById("toggleAll");
+const restart = document.getElementById("restartAll");
+const frames = [document.getElementById("original"), document.getElementById("reimagined"), document.getElementById("moonlit")];
+const ready = new Set();
+const duration = 14630;
+let position = 0;
+let playing = false;
+let startedAt = 0;
+let lastSync = 0;
+
+function showPosition() {
+  slider.value = Math.round(position);
+  const seconds = position / 1000;
+  const frame = Math.floor(seconds * 24);
+  output.textContent = `00:${String(Math.floor(seconds)).padStart(2, "0")}:${String(frame % 24).padStart(2, "0")}`;
+}
+function syncFrames() {
+  showPosition();
+  for (const frame of ready) {
+    const scrub = frame.contentDocument.getElementById("scrub");
+    scrub.value = slider.value;
+    scrub.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+}
+function setPlaying(next) {
+  if (ready.size !== frames.length) return;
+  if (playing) position = (performance.now() - startedAt) % duration;
+  playing = next;
+  if (!next) syncFrames();
+  else { syncFrames(); startedAt = performance.now() - position; lastSync = performance.now(); }
+  for (const frame of frames) {
+    const play = frame.contentDocument.getElementById("play");
+    if ((play.getAttribute("aria-label") === "Pause") !== next) play.click();
+  }
+  toggle.textContent = next ? "Ⅱ PAUSE ALL" : "▶ PLAY ALL";
+  toggle.setAttribute("aria-label", next ? "Pause all three films" : "Play all three films");
+}
+slider.addEventListener("input", () => {
+  const nextPosition = Number(slider.value);
+  setPlaying(false);
+  position = nextPosition;
+  syncFrames();
+});
+toggle.addEventListener("click", () => setPlaying(!playing));
+restart.addEventListener("click", () => { setPlaying(false); position = 0; setPlaying(true); });
+for (const frame of frames) frame.addEventListener("load", () => {
+  const doc = frame.contentDocument;
+  const style = doc.createElement("style");
+  style.textContent = ".ui,.deck,.chapters,.transport,.keyboard-hint { display:none !important }";
+  doc.head.appendChild(style);
+  const play = doc.getElementById("play");
+  if (play.getAttribute("aria-label") === "Pause") play.click();
+  ready.add(frame);
+  if (ready.size === frames.length) {
+    toggle.disabled = restart.disabled = false;
+    syncFrames();
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(true);
+  }
+});
+function tick(now) {
+  if (playing) {
+    position = (now - startedAt) % duration;
+    showPosition();
+    if (now - lastSync > 400) { syncFrames(); lastSync = now; }
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+document.addEventListener("visibilitychange", () => { if (document.hidden && playing) setPlaying(false); });
+</script>
+</body>
+</html>

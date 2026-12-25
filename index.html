@@ -3,10 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ember Moon — A Film in Seven Movements</title>
-<meta name="theme-color" content="#100d0c">
-<meta name="description" content="Ember Moon is an interactive seven-movement katana film, drawn live in your browser.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23100d0c'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23dc4a27' stroke-width='3'/%3E%3Cpath d='M10 54 51 9' stroke='%23efe5d8' stroke-width='3'/%3E%3C/svg%3E">
+<title>Ember Moon Iai</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -115,6 +112,18 @@ button:focus-visible,input:focus-visible {
   letter-spacing:.16em;
   color:var(--gold)
 }
+.compare-link {
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:.12em;
+  text-decoration:none;
+  white-space:nowrap
+}
+.compare-link:hover,.compare-link:focus-visible {
+  color:var(--cream);
+  text-decoration:underline
+}
+.comparison-embed .compare-link { display:none }
 .mast-sound {
   border:1px solid var(--hair);
   background:transparent;
@@ -509,6 +518,8 @@ input[type=range]::-moz-range-thumb {
 
 }
 @media(max-width:520px) {
+  .mast-right { gap:12px }
+  .compare-link { font-size:9px; max-width:72px; white-space:normal; text-align:right; line-height:1.4 }
   .site {
   min-height:440px
 }
@@ -632,11 +643,12 @@ input[type=range]::-moz-range-thumb {
 </head>
 <body class="is-paper">
 <div class="site">
-<header class="masthead"><div class="brand"><div class="brand-mark" aria-hidden="true"><span>焔</span></div><div class="brand-text">焔月 <small>EMBER MOON / IAI STUDY</small></div></div><div class="mast-center">An interactive motion picture &nbsp; / &nbsp; 2026</div><div class="mast-right"><span class="edition">NO. 07 &nbsp; — &nbsp; IAI STUDY</span><button class="mast-sound" id="sound" type="button" aria-label="Enable sound" aria-pressed="false"><svg viewBox="0 0 24 24" id="soundIcon"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m16 9 5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span id="soundLabel">SOUND OFF</span></button></div></header>
+<header class="masthead"><div class="brand"><div class="brand-mark" aria-hidden="true"><span>焔</span></div><div class="brand-text">焔月 <small>EMBER MOON / IAI STUDY</small></div></div><div class="mast-center">An interactive motion picture &nbsp; / &nbsp; 2026</div><div class="mast-right"><span class="edition">NO. 07 &nbsp; — &nbsp; IAI STUDY</span><a class="compare-link" href="compare.html" target="_top" aria-label="Compare original and new editions side by side">COMPARE EDITIONS ↗</a><button class="mast-sound" id="sound" type="button" aria-label="Enable sound" aria-pressed="false"><svg viewBox="0 0 24 24" id="soundIcon"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m16 9 5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span id="soundLabel">SOUND OFF</span></button></div></header>
 <main class="film" id="film"><canvas id="stage" aria-label="Animated katana iaijutsu sequence: a sheathed blade is drawn, cuts open a rift revealing a burning eye, then returns to its sheath." role="img"></canvas><div class="film-top"><div class="film-title"><span class="overline">A study in stillness &amp; violence</span><h1>焔月</h1><p class="roman">Ember Moon <span aria-hidden="true">—</span> The art of the draw</p></div><div class="film-counter" aria-live="off"><span class="kanji" id="sceneKanji">零</span><span class="label" id="sceneName">Stillness</span><span class="number" id="sceneCount">01 / 07</span></div></div><div class="film-bottom"><div class="film-caption"><span class="corner-line"></span><strong id="filmChapter">01 — STILLNESS</strong><br>One blade. One breath. One impossible cut.</div><span class="vertical" aria-hidden="true">静中に動あり</span></div></main>
 <section class="deck" aria-label="Film controls and chapters"><div class="transport"><button class="icon-btn" id="restart" type="button" aria-label="Restart from the beginning" title="Restart (R)"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM9.5 12 18 5.5v13z"/></svg></button><button class="icon-btn play-btn" id="play" type="button" aria-label="Pause" title="Play or pause (Space)"><svg viewBox="0 0 24 24" id="playIcon"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><span class="tc" id="tc">00:00:00</span><div class="track"><div class="ticks" id="ticks"></div><input id="scrub" type="range" min="0" max="14630" step="1" value="0" aria-label="Timeline position"></div><span class="total">/ 00:14:15</span><button class="speed-btn" id="speed" type="button" aria-label="Playback speed" title="Playback speed">1×</button></div><div class="divider"></div><div class="chapter-heading"><span class="eyebrow">The seven movements &nbsp; / &nbsp; select a scene</span><span class="detail" id="sceneDetail">Before the storm, the blade remembers silence.</span></div><nav class="chapters" id="chapters" aria-label="Jump to chapter"></nav><div class="footer-note"><span>Hand-drawn in real time &nbsp; · &nbsp; Canvas 2D &nbsp; · &nbsp; 24 FPS</span><span>Space to pause &nbsp; / &nbsp; arrows to step &nbsp; / &nbsp; <a href="https://github.com/Matthew-Eucaristo/ember-moon" target="_blank" rel="noopener noreferrer">View the source ↗</a></span></div></section>
 </div>
 <script>
+if (window.self !== window.top) document.body.classList.add("comparison-embed");
 (() => {
 "use strict";
 const W = 1920, H = 1080, T = 14.63, FPS = 24;
@@ -1028,83 +1040,10 @@ const CROSS = [[9.32, 34 * DEG], [9.47, -48 * DEG], [9.6, 6 * DEG]];
 const CHAPTERS = [[0, "零", "静", "STILLNESS"], [.93, "壱", "抜刀", "THE DRAW"], [3.03, "弐", "一閃", "ONE FLASH"], [4.0, "参", "裂眼", "THE RIFT"], [8.0, "肆", "渦", "MAELSTROM"], [9.95, "伍", "納刀", "SHEATHE"], [12.2, "陸", "残心", "ZANSHIN"]];
 
 /* ---------- scene pieces ---------- */
-const skyMarks = (() => {
-  const random = rng(702);
-  return Array.from({ length: 95 }, () => ({ x: random() * W, y: random() * 850, size: .5 + random() * 1.6, phase: random() * TAU }));
-})();
-const moonCraters = (() => {
-  const random = rng(609);
-  return Array.from({ length: 37 }, () => ({
-    angle: random() * TAU, distance: Math.sqrt(random()) * 292 * .85,
-    radius: 10 + random() * 55, start: random() * TAU,
-    alpha: random(), width: 1 + random() * 3, span: Math.PI * (.4 + random())
-  }));
-})();
-function drawMoon(D) {
-  const x = 1490, y = 425, R = 292;
-  ctx.save();
-  if (D > 0) {
-    const halo = ctx.createRadialGradient(x, y, R * .55, x, y, R * 2.3);
-    halo.addColorStop(0, `rgba(234,72,31,${.26 * D})`);
-    halo.addColorStop(.45, `rgba(154,31,20,${.11 * D})`);
-    halo.addColorStop(1, "rgba(154,31,20,0)");
-    ctx.fillStyle = halo; ctx.fillRect(x - R * 2.3, y - R * 2.3, R * 4.6, R * 4.6);
-  }
-  const face = ctx.createRadialGradient(x - R * .32, y - R * .34, 10, x, y, R);
-  face.addColorStop(0, rgba(mix([247, 238, 220], [48, 16, 17], D), .78));
-  face.addColorStop(.78, rgba(mix([225, 210, 188], [18, 8, 13], D), .88));
-  face.addColorStop(1, rgba(mix([208, 181, 151], [8, 4, 8], D), .92));
-  ctx.fillStyle = face; ctx.beginPath(); ctx.arc(x, y, R, 0, TAU); ctx.fill();
-  ctx.save(); ctx.beginPath(); ctx.arc(x, y, R - 3, 0, TAU); ctx.clip();
-  for (const crater of moonCraters) {
-    const px = x + Math.cos(crater.angle) * crater.distance;
-    const py = y + Math.sin(crater.angle) * crater.distance;
-    ctx.strokeStyle = D > .5 ? `rgba(255,116,64,${(.035 + crater.alpha * .045) * D})` : `rgba(122,91,75,${(.035 + crater.alpha * .055) * (1 - D)})`;
-    ctx.lineWidth = crater.width;
-    ctx.beginPath(); ctx.arc(px, py, crater.radius, crater.start, crater.start + crater.span); ctx.stroke();
-  }
-  ctx.restore();
-  ctx.strokeStyle = rgba(mix([166, 75, 53], [255, 104, 49], D), .32 + D * .48);
-  ctx.lineWidth = 1.5 + D * 3; ctx.beginPath(); ctx.arc(x, y, R + 2, 0, TAU); ctx.stroke();
-  ctx.strokeStyle = rgba(mix([166, 75, 53], [255, 104, 49], D), .14 + D * .15);
-  ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y, R + 28, -.28, Math.PI * 1.34); ctx.stroke();
-  ctx.restore();
-}
-const landscapePaths = [[965, 105, .055, 0], [1050, 128, .085, 89]].map(([base, rise, alpha, shift]) => {
-  const path = new Path2D(); path.moveTo(-W, H * 2);
-  for (let x = -W; x <= W * 2; x += 35) {
-    const shape = Math.abs(noise1(x * .0018 + shift) * .68 + noise1(x * .006 + shift) * .24 + noise1(x * .018 + shift) * .08);
-    path.lineTo(x, base - shape * rise);
-  }
-  path.lineTo(W * 2, H * 2); path.closePath();
-  return [path, alpha];
-});
-function drawLandscape(D) {
-  ctx.save();
-  for (const [path, alpha] of landscapePaths) {
-    ctx.fillStyle = D > .5 ? `rgba(215,69,40,${alpha * D})` : `rgba(60,43,39,${alpha * (1 - D)})`;
-    ctx.fill(path);
-  }
-  ctx.strokeStyle = D > .5 ? `rgba(255,102,53,${.13 * D})` : `rgba(123,81,62,${.13 * (1 - D)})`;
-  ctx.lineWidth = 1;
-  for (let i = 0; i < 4; i++) {
-    const y = 927 + i * 31;
-    ctx.beginPath(); ctx.moveTo(-W, y); ctx.lineTo(W * 2, y); ctx.stroke();
-  }
-  ctx.restore();
-}
 function drawBG(D, t) {
   ctx.fillStyle = rgba(C.paper); ctx.fillRect(-W, -H, W * 3, H * 3);
   if (D < 1) { ctx.globalAlpha = 1 - D; ctx.fillStyle = grainPattern; ctx.fillRect(-W, -H, W * 3, H * 3); ctx.globalAlpha = 1; }
   if (D > 0) { ctx.fillStyle = rgba(C.night, D); ctx.fillRect(-W, -H, W * 3, H * 3); }
-  if (D > .05) {
-    for (const star of skyMarks) {
-      ctx.fillStyle = `rgba(255,205,162,${(.17 + .14 * Math.sin(t * 2 + star.phase)) * D})`;
-      ctx.fillRect(star.x, star.y, star.size, star.size);
-    }
-  }
-  drawMoon(D);
-  drawLandscape(D);
   const v = ctx.createRadialGradient(960, 540, 320, 960, 540, 1250);
   v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, D > .5 ? `rgba(0,0,0,${.7 * D})` : `rgba(70,45,30,${.2 * (1 - D)})`);
   ctx.fillStyle = v; ctx.fillRect(-W, -H, W * 3, H * 3);
@@ -1650,7 +1589,10 @@ function updateInterface() {
   if (index !== activeChapter) {
     activeChapter = index;
     chapterButtons.forEach((button, i) => button.setAttribute("aria-current", String(i === index)));
-    if (matchMedia("(max-width: 800px)").matches) chapterButtons[index].scrollIntoView({ block: "nearest", inline: "nearest", behavior: RM ? "instant" : "smooth" });
+    if (matchMedia("(max-width: 800px)").matches) {
+      const nav = $("chapters"), button = chapterButtons[index];
+      nav.scrollTo({ left: nav.scrollLeft + button.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - button.offsetWidth) / 2, behavior: RM ? "instant" : "smooth" });
+    }
     const [, numeral, , english] = CHAPTERS[index];
     $("sceneKanji").textContent = numeral;
     $("sceneName").textContent = english;
