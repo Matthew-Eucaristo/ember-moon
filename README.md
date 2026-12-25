@@ -1,8 +1,10 @@
 # 焔月 Ember Moon — Iai Study
 
-A 14.63-second interactive katana film drawn live in the browser with Canvas 2D. A moonlit viewing room frames seven movements, from stillness to the last breath. One HTML file, no build step, no libraries.
+A 14.6-second katana motion piece drawn live in the browser with Canvas 2D, presented in a cinematic seven-chapter viewing room. One HTML file, no build step, no libraries.
 
 **[▶ Watch it live](https://matthew-eucaristo.github.io/ember-moon/)**
+
+[![Ember Moon preview](preview.gif)](https://matthew-eucaristo.github.io/ember-moon/)
 
 ## Chapters
 
@@ -20,19 +22,17 @@ A 14.63-second interactive katana film drawn live in the browser with Canvas 2D.
 
 | Key | Action |
 |---|---|
-| `Space` | Play / pause |
+| `Space` or click the film | Play / pause |
 | `R` | Restart |
 | `M` | Sound on / off (synthesized with WebAudio, off by default) |
 | `←` `→` | Step one frame |
-| `F` | Toggle fullscreen |
-| Chapter navigation | Jump to a movement and pause |
 
-The transport has a scrubber with chapter ticks and ½× / ¼× speed. Click the film to play or pause. The chapter rail becomes a horizontally scrollable strip on small screens.
+The transport bar has a scrubber with chapter ticks and ½× / ¼× speed. Select a chapter to jump directly to its opening frame; the chapter strip follows playback on smaller screens. Sound is synthesized with WebAudio and starts off. The viewer adapts to mobile screens and honors reduced-motion preferences.
 
 ## How it works
 
-- The hand-drawn choreography and the new moon, paper landscape, stars, and eclipse are deterministic functions of time `t`, so scrubbing and frame-stepping are exact.
-- A seeded PRNG and value noise drive the jitter, so every play looks the same.
+- Every element is a pure function of time `t`, so scrubbing and frame-stepping are exact.
+- A seeded PRNG and value noise shape the moon, star field, paper landscape and jitter, so every play looks the same.
 - Glow is layered strokes with additive blending. The rift edge "boils" at 12 fps by quantizing its noise.
 - The ink wipe is a halftone dot field used as a clip mask.
 - Sound effects are oscillators and filtered noise, triggered when playback crosses their timestamps.
