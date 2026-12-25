@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Original &amp; Reimagined — Ember Moon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme:dark; --ink:#100d0c; --panel:#181310; --cream:#efe5d8; --gold:#c99b69; --flame:#dc4a27; --hair:rgba(226,195,157,.18); --mono:"DM Mono",ui-monospace,monospace; --serif:"Shippori Mincho B1",serif }
+* { box-sizing:border-box }
+body { margin:0; background:var(--ink); color:var(--cream); font-family:var(--mono); -webkit-font-smoothing:antialiased }
+a { color:inherit }
+a:focus-visible { outline:2px solid var(--gold); outline-offset:4px }
+header { min-height:76px; padding:20px clamp(20px,3.5vw,58px); display:flex; align-items:center; justify-content:space-between; gap:20px; border-bottom:1px solid var(--hair) }
+.brand { font:800 22px var(--serif); letter-spacing:.16em; text-decoration:none; white-space:nowrap }
+.brand span { display:block; margin-top:4px; color:var(--gold); font:9px var(--mono); letter-spacing:.23em }
+.back { color:var(--gold); font:11px var(--mono); letter-spacing:.12em; text-decoration:none; text-align:right }
+.back:hover,.open:hover { color:var(--cream); text-decoration:underline }
+main { max-width:1900px; margin:auto; padding:clamp(24px,3.5vw,52px) clamp(20px,3.5vw,58px) 70px }
+.eyebrow { color:var(--flame); font-size:10px; letter-spacing:.27em; text-transform:uppercase }
+h1 { font:800 clamp(34px,4.5vw,68px)/1.1 var(--serif); margin:14px 0 }
+.intro { color:var(--gold); font-size:12px; line-height:1.8; margin:0 0 34px; max-width:680px }
+.sync { display:flex; align-items:center; gap:18px; margin:0 0 32px; padding:17px 20px; border:1px solid var(--hair); background:var(--panel) }
+.sync label { color:var(--gold); font-size:10px; letter-spacing:.17em; white-space:nowrap }
+.sync input { flex:1; min-width:0; accent-color:var(--flame); cursor:pointer }
+.sync output { font-size:11px; color:var(--cream); font-variant-numeric:tabular-nums; white-space:nowrap }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(16px,2vw,32px) }
+article { min-width:0; border-top:1px solid var(--flame) }
+.card-heading { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:17px 0 }
+h2 { font:800 clamp(18px,2vw,26px) var(--serif); margin:0 }
+.open { color:var(--gold); font-size:10px; letter-spacing:.1em; text-decoration:none; white-space:nowrap }
+.frame { height:clamp(480px,55vh,740px); background:#09060a; border:1px solid var(--hair); overflow:hidden }
+iframe { display:block; width:100%; height:100%; border:0 }
+.caption { color:var(--gold); font-size:11px; line-height:1.7; margin:15px 0 0 }
+footer { border-top:1px solid var(--hair); margin-top:32px; padding-top:20px; color:var(--gold); font-size:11px; line-height:1.8 }
+@media(max-width:800px) { .grid { grid-template-columns:1fr } .frame { height:min(70vh,620px); min-height:440px } }
+@media(max-width:520px) { header { min-height:65px } .brand { font-size:17px } .brand span { font-size:8px } .back { font-size:9px; max-width:115px } .frame { height:540px } .intro { margin-bottom:28px } .sync { flex-wrap:wrap; gap:12px; padding:14px } .sync label { width:100% } .sync input { flex:1 } }
+</style>
+</head>
+<body>
+<header><a class="brand" href="./">焔月 <span>EMBER MOON / IAI STUDY</span></a><a class="back" href="./">← BACK TO THE FILM</a></header>
+<main>
+  <div class="eyebrow">Archive / A study in evolution</div>
+  <h1>One film. Two ways to see it.</h1>
+  <p class="intro">The original and reimagined editions share the same hand-drawn, 14.6-second Canvas film. Scrub both editions to the same frame, or use their individual controls below.</p>
+  <div class="sync"><label for="compareFrame">SCRUB BOTH FILMS</label><input id="compareFrame" type="range" min="0" max="14630" step="1" value="5500"><output id="compareTime" for="compareFrame">00:05:12</output></div>
+  <div class="grid" aria-label="Original and reimagined editions side by side">
+    <article>
+      <div class="card-heading"><h2>01 / The original</h2><a class="open" href="original.html" target="_blank" rel="noopener">OPEN FULL SCREEN ↗</a></div>
+      <div class="frame"><iframe id="original" src="original.html" title="Original Ember Moon interactive film" loading="eager" allow="autoplay"></iframe></div>
+      <p class="caption">Full-bleed canvas, floating controls, and the first seven-movement sequence.</p>
+    </article>
+    <article>
+      <div class="card-heading"><h2>02 / Reimagined</h2><a class="open" href="./" target="_blank" rel="noopener">OPEN FULL SCREEN ↗</a></div>
+      <div class="frame"><iframe id="reimagined" src="./" title="Reimagined Ember Moon interactive film" loading="eager" allow="autoplay"></iframe></div>
+      <p class="caption">The same motion piece in a cinematic viewing room with chapter navigation.</p>
+    </article>
+  </div>
+  <footer>Both editions are interactive. Scrubbing above pauses both films; play each film separately using its own controls. On a narrow screen, scroll down to see the second edition.</footer>
+</main>
+<script>
+const slider = document.getElementById("compareFrame");
+const output = document.getElementById("compareTime");
+const frames = [document.getElementById("original"), document.getElementById("reimagined")];
+function seekBoth() {
+  const seconds = Number(slider.value) / 1000;
+  const frame = Math.floor(seconds * 24);
+  output.textContent = `00:${String(Math.floor(seconds)).padStart(2, "0")}:${String(frame % 24).padStart(2, "0")}`;
+  for (const frameElement of frames) {
+    const document = frameElement.contentDocument;
+    const play = document?.getElementById("play");
+    const scrub = document?.getElementById("scrub");
+    if (!play || !scrub) continue;
+    if (play.getAttribute("aria-label") === "Pause") play.click();
+    scrub.value = slider.value;
+    scrub.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+}
+slider.addEventListener("input", seekBoth);
+for (const frame of frames) frame.addEventListener("load", seekBoth);
+</script>
+</body>
+</html>

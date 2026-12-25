@@ -112,6 +112,18 @@ button:focus-visible,input:focus-visible {
   letter-spacing:.16em;
   color:var(--gold)
 }
+.compare-link {
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:.12em;
+  text-decoration:none;
+  white-space:nowrap
+}
+.compare-link:hover,.compare-link:focus-visible {
+  color:var(--cream);
+  text-decoration:underline
+}
+.comparison-embed .compare-link { display:none }
 .mast-sound {
   border:1px solid var(--hair);
   background:transparent;
@@ -506,6 +518,8 @@ input[type=range]::-moz-range-thumb {
 
 }
 @media(max-width:520px) {
+  .mast-right { gap:12px }
+  .compare-link { font-size:9px; max-width:72px; white-space:normal; text-align:right; line-height:1.4 }
   .site {
   min-height:440px
 }
@@ -629,11 +643,12 @@ input[type=range]::-moz-range-thumb {
 </head>
 <body class="is-paper">
 <div class="site">
-<header class="masthead"><div class="brand"><div class="brand-mark" aria-hidden="true"><span>焔</span></div><div class="brand-text">焔月 <small>EMBER MOON / IAI STUDY</small></div></div><div class="mast-center">An interactive motion picture &nbsp; / &nbsp; 2026</div><div class="mast-right"><span class="edition">NO. 07 &nbsp; — &nbsp; IAI STUDY</span><button class="mast-sound" id="sound" type="button" aria-label="Enable sound" aria-pressed="false"><svg viewBox="0 0 24 24" id="soundIcon"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m16 9 5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span id="soundLabel">SOUND OFF</span></button></div></header>
+<header class="masthead"><div class="brand"><div class="brand-mark" aria-hidden="true"><span>焔</span></div><div class="brand-text">焔月 <small>EMBER MOON / IAI STUDY</small></div></div><div class="mast-center">An interactive motion picture &nbsp; / &nbsp; 2026</div><div class="mast-right"><span class="edition">NO. 07 &nbsp; — &nbsp; IAI STUDY</span><a class="compare-link" href="compare.html" target="_top" aria-label="Compare original and new editions side by side">COMPARE EDITIONS ↗</a><button class="mast-sound" id="sound" type="button" aria-label="Enable sound" aria-pressed="false"><svg viewBox="0 0 24 24" id="soundIcon"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m16 9 5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span id="soundLabel">SOUND OFF</span></button></div></header>
 <main class="film" id="film"><canvas id="stage" aria-label="Animated katana iaijutsu sequence: a sheathed blade is drawn, cuts open a rift revealing a burning eye, then returns to its sheath." role="img"></canvas><div class="film-top"><div class="film-title"><span class="overline">A study in stillness &amp; violence</span><h1>焔月</h1><p class="roman">Ember Moon <span aria-hidden="true">—</span> The art of the draw</p></div><div class="film-counter" aria-live="off"><span class="kanji" id="sceneKanji">零</span><span class="label" id="sceneName">Stillness</span><span class="number" id="sceneCount">01 / 07</span></div></div><div class="film-bottom"><div class="film-caption"><span class="corner-line"></span><strong id="filmChapter">01 — STILLNESS</strong><br>One blade. One breath. One impossible cut.</div><span class="vertical" aria-hidden="true">静中に動あり</span></div></main>
 <section class="deck" aria-label="Film controls and chapters"><div class="transport"><button class="icon-btn" id="restart" type="button" aria-label="Restart from the beginning" title="Restart (R)"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM9.5 12 18 5.5v13z"/></svg></button><button class="icon-btn play-btn" id="play" type="button" aria-label="Pause" title="Play or pause (Space)"><svg viewBox="0 0 24 24" id="playIcon"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><span class="tc" id="tc">00:00:00</span><div class="track"><div class="ticks" id="ticks"></div><input id="scrub" type="range" min="0" max="14630" step="1" value="0" aria-label="Timeline position"></div><span class="total">/ 00:14:15</span><button class="speed-btn" id="speed" type="button" aria-label="Playback speed" title="Playback speed">1×</button></div><div class="divider"></div><div class="chapter-heading"><span class="eyebrow">The seven movements &nbsp; / &nbsp; select a scene</span><span class="detail" id="sceneDetail">Before the storm, the blade remembers silence.</span></div><nav class="chapters" id="chapters" aria-label="Jump to chapter"></nav><div class="footer-note"><span>Hand-drawn in real time &nbsp; · &nbsp; Canvas 2D &nbsp; · &nbsp; 24 FPS</span><span>Space to pause &nbsp; / &nbsp; arrows to step &nbsp; / &nbsp; <a href="https://github.com/Matthew-Eucaristo/ember-moon" target="_blank" rel="noopener noreferrer">View the source ↗</a></span></div></section>
 </div>
 <script>
+if (window.self !== window.top) document.body.classList.add("comparison-embed");
 (() => {
 "use strict";
 const W = 1920, H = 1080, T = 14.63, FPS = 24;
@@ -1574,7 +1589,10 @@ function updateInterface() {
   if (index !== activeChapter) {
     activeChapter = index;
     chapterButtons.forEach((button, i) => button.setAttribute("aria-current", String(i === index)));
-    if (matchMedia("(max-width: 800px)").matches) chapterButtons[index].scrollIntoView({ block: "nearest", inline: "nearest", behavior: RM ? "instant" : "smooth" });
+    if (matchMedia("(max-width: 800px)").matches) {
+      const nav = $("chapters"), button = chapterButtons[index];
+      nav.scrollTo({ left: nav.scrollLeft + button.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - button.offsetWidth) / 2, behavior: RM ? "instant" : "smooth" });
+    }
     const [, numeral, , english] = CHAPTERS[index];
     $("sceneKanji").textContent = numeral;
     $("sceneName").textContent = english;
