@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Original &amp; Reimagined — Ember Moon</title>
+<title>Three Editions — Ember Moon</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
@@ -30,7 +30,7 @@ h1 { font:800 clamp(34px,4.5vw,68px)/1.1 var(--serif); margin:14px 0 }
 .sync label { color:var(--gold); font-size:10px; letter-spacing:.17em; white-space:nowrap }
 .sync input { flex:1; min-width:0; accent-color:var(--flame); cursor:pointer }
 .sync output { font-size:11px; color:var(--cream); font-variant-numeric:tabular-nums; white-space:nowrap }
-.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(16px,2vw,32px) }
+.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,2vw,32px) }
 article { min-width:0; border-top:1px solid var(--flame) }
 .card-heading { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:17px 0 }
 h2 { font:800 clamp(18px,2vw,26px) var(--serif); margin:0 }
@@ -39,7 +39,8 @@ h2 { font:800 clamp(18px,2vw,26px) var(--serif); margin:0 }
 iframe { display:block; width:100%; height:100%; border:0; pointer-events:none }
 .caption { color:var(--gold); font-size:11px; line-height:1.7; margin:15px 0 0 }
 footer { border-top:1px solid var(--hair); margin-top:32px; padding-top:20px; color:var(--gold); font-size:11px; line-height:1.8 }
-@media(max-width:800px) { .grid { grid-template-columns:1fr } .frame { height:min(70vh,620px); min-height:440px } }
+@media(max-width:1250px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)) } .grid article:last-child { grid-column:1 / -1 } }
+@media(max-width:800px) { .grid { grid-template-columns:1fr } .grid article:last-child { grid-column:auto } .frame { height:min(70vh,620px); min-height:440px } }
 @media(max-width:520px) { header { min-height:65px } .brand { font-size:17px } .brand span { font-size:8px } .back { font-size:9px; max-width:115px } .frame { height:540px } .intro { margin-bottom:28px } .sync { flex-wrap:wrap; gap:12px; padding:14px } .sync label { width:100% } .sync input { flex:1 } }
 </style>
 </head>
@@ -47,10 +48,10 @@ footer { border-top:1px solid var(--hair); margin-top:32px; padding-top:20px; co
 <header><a class="brand" href="./">焔月 <span>EMBER MOON / IAI STUDY</span></a><a class="back" href="./">← BACK TO THE FILM</a></header>
 <main>
   <div class="eyebrow">Archive / A study in evolution</div>
-  <h1>One film. Two ways to see it.</h1>
-  <p class="intro">The original and reimagined editions share the same hand-drawn, 14.6-second Canvas film. Both films play together, frame for frame. Use the shared controls to pause, restart, or compare any moment.</p>
-  <div class="sync"><button id="toggleBoth" type="button" aria-label="Play both films" disabled>▶ PLAY BOTH</button><button id="restartBoth" type="button" aria-label="Restart both films" disabled>↺</button><label for="compareFrame">SHARED TIMELINE</label><input id="compareFrame" type="range" min="0" max="14630" step="1" value="0"><output id="compareTime" for="compareFrame" aria-live="off">00:00:00</output></div>
-  <div class="grid" aria-label="Original and reimagined editions side by side">
+  <h1>One film. Three ways to see it.</h1>
+  <p class="intro">Three editions of the same hand-drawn, 14.6-second Canvas film. They play together, frame for frame. Use the shared controls to pause, restart, or compare any moment.</p>
+  <div class="sync"><button id="toggleAll" type="button" aria-label="Play all three films" disabled>▶ PLAY ALL</button><button id="restartAll" type="button" aria-label="Restart all three films" disabled>↺</button><label for="compareFrame">SHARED TIMELINE</label><input id="compareFrame" type="range" min="0" max="14630" step="1" value="0"><output id="compareTime" for="compareFrame" aria-live="off">00:00:00</output></div>
+  <div class="grid" aria-label="Three Ember Moon editions side by side">
     <article>
       <div class="card-heading"><h2>01 / The original</h2><a class="open" href="original.html" target="_blank" rel="noopener">OPEN FULL SCREEN ↗</a></div>
       <div class="frame"><iframe id="original" src="original.html" title="Original Ember Moon interactive film" loading="eager" allow="autoplay" tabindex="-1"></iframe></div>
@@ -61,15 +62,20 @@ footer { border-top:1px solid var(--hair); margin-top:32px; padding-top:20px; co
       <div class="frame"><iframe id="reimagined" src="./" title="Reimagined Ember Moon interactive film" loading="eager" allow="autoplay" tabindex="-1"></iframe></div>
       <p class="caption">The same motion piece in a cinematic viewing room with chapter navigation.</p>
     </article>
+    <article>
+      <div class="card-heading"><h2>03 / Moonlit</h2><a class="open" href="moonlit.html" target="_blank" rel="noopener">OPEN FULL SCREEN ↗</a></div>
+      <div class="frame"><iframe id="moonlit" src="moonlit.html" title="Moonlit Ember Moon interactive film" loading="eager" allow="autoplay" tabindex="-1"></iframe></div>
+      <p class="caption">An editorial cut with a lunar landscape, seven-movement story, and its own controls.</p>
+    </article>
   </div>
-  <footer>One shared clock drives both editions. Sound is off by default. On a narrow screen, scroll down to see the second edition.</footer>
+  <footer>One shared clock drives all three editions. Sound is off by default. On a narrow screen, scroll down to see every edition.</footer>
 </main>
 <script>
 const slider = document.getElementById("compareFrame");
 const output = document.getElementById("compareTime");
-const toggle = document.getElementById("toggleBoth");
-const restart = document.getElementById("restartBoth");
-const frames = [document.getElementById("original"), document.getElementById("reimagined")];
+const toggle = document.getElementById("toggleAll");
+const restart = document.getElementById("restartAll");
+const frames = [document.getElementById("original"), document.getElementById("reimagined"), document.getElementById("moonlit")];
 const ready = new Set();
 const duration = 14630;
 let position = 0;
@@ -101,8 +107,8 @@ function setPlaying(next) {
     const play = frame.contentDocument.getElementById("play");
     if ((play.getAttribute("aria-label") === "Pause") !== next) play.click();
   }
-  toggle.textContent = next ? "Ⅱ PAUSE BOTH" : "▶ PLAY BOTH";
-  toggle.setAttribute("aria-label", next ? "Pause both films" : "Play both films");
+  toggle.textContent = next ? "Ⅱ PAUSE ALL" : "▶ PLAY ALL";
+  toggle.setAttribute("aria-label", next ? "Pause all three films" : "Play all three films");
 }
 slider.addEventListener("input", () => {
   const nextPosition = Number(slider.value);
@@ -115,7 +121,7 @@ restart.addEventListener("click", () => { setPlaying(false); position = 0; setPl
 for (const frame of frames) frame.addEventListener("load", () => {
   const doc = frame.contentDocument;
   const style = doc.createElement("style");
-  style.textContent = ".ui,.deck { display:none !important }";
+  style.textContent = ".ui,.deck,.chapters,.transport,.keyboard-hint { display:none !important }";
   doc.head.appendChild(style);
   const play = doc.getElementById("play");
   if (play.getAttribute("aria-label") === "Pause") play.click();

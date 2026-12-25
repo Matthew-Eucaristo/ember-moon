@@ -1,12 +1,12 @@
 # 焔月 Ember Moon — Iai Study
 
-A 14.6-second katana motion piece drawn live in the browser with Canvas 2D, presented in a cinematic seven-chapter viewing room. One HTML file, no build step, no libraries.
+A 14.6-second katana motion piece drawn live in the browser with Canvas 2D, presented in three standalone editions. No build step or JavaScript libraries.
 
 **[▶ Watch it live](https://matthew-eucaristo.github.io/ember-moon/)**
 
 [![Ember Moon preview](preview.gif)](https://matthew-eucaristo.github.io/ember-moon/)
 
-**[Compare the original and reimagined editions](https://matthew-eucaristo.github.io/ember-moon/compare.html)** — play both versions together, pause, restart, and scrub to the same frame.
+**[Compare all three editions](https://matthew-eucaristo.github.io/ember-moon/compare.html)** — play the original, reimagined, and moonlit cuts together, pause, restart, and scrub to the same frame.
 
 ## Chapters
 
@@ -34,7 +34,7 @@ The transport bar has a scrubber with chapter ticks and ½× / ¼× speed. Selec
 ## How it works
 
 - Every element is a pure function of time `t`, so scrubbing and frame-stepping are exact.
-- A seeded PRNG and value noise drive the jitter, so every play looks the same.
+- A seeded PRNG and value noise drive the jitter in every edition; the moonlit cut also draws a cratered moon, stars, and paper landscape.
 - Glow is layered strokes with additive blending. The rift edge "boils" at 12 fps by quantizing its noise.
 - The ink wipe is a halftone dot field used as a clip mask.
 - Sound effects are oscillators and filtered noise, triggered when playback crosses their timestamps.
